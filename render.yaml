@@ -1,0 +1,23 @@
+# Render Blueprint — deploy with one click via "New + > Blueprint" pointing at
+# this repo, or `render blueprint launch`. Free instance type works for a demo.
+services:
+  - type: web
+    name: multi-agent-finance-assistant
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # Secrets: set these in the Render dashboard (sync:false = not in git).
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALPHA_VANTAGE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: REQUEST_TIMEOUT_S
+        value: "10"

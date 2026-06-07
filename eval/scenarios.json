@@ -1,0 +1,25 @@
+{
+  "description": "20-scenario evaluation set for the multi-agent finance assistant. Each scenario exercises a routing path and asserts structural expectations on the response (no live ground-truth prices are baked in, since those move; checks focus on intent routing, agent traces, data presence and fallback behaviour).",
+  "scenarios": [
+    {"id": 1,  "message": "What's the price of AAPL?",            "expect_intent": "price",      "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 2,  "message": "How much is $MSFT trading at right now?","expect_intent": "price",      "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 3,  "message": "Give me a technical analysis of NVDA",   "expect_intent": "analysis",   "expect_quote": true,  "expect_indicators": true,  "expect_prediction": false},
+    {"id": 4,  "message": "What's the RSI and MACD on TSLA?",       "expect_intent": "analysis",   "expect_quote": true,  "expect_indicators": true,  "expect_prediction": false},
+    {"id": 5,  "message": "Is AMZN in an uptrend?",                 "expect_intent": "analysis",   "expect_quote": true,  "expect_indicators": true,  "expect_prediction": false},
+    {"id": 6,  "message": "Forecast GOOGL for next week",           "expect_intent": "prediction", "expect_quote": true,  "expect_indicators": true,  "expect_prediction": true},
+    {"id": 7,  "message": "What's the outlook for META?",           "expect_intent": "prediction", "expect_quote": true,  "expect_indicators": true,  "expect_prediction": true},
+    {"id": 8,  "message": "Will NFLX go up?",                       "expect_intent": "prediction", "expect_quote": true,  "expect_indicators": true,  "expect_prediction": true},
+    {"id": 9,  "message": "Any news on AMD?",                       "expect_intent": "news",       "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 10, "message": "What's happening with INTC lately?",     "expect_intent": "news",       "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 11, "message": "Why did COIN move today?",               "expect_intent": "news",       "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 12, "message": "Tell me about JPM",                      "expect_intent": "general",    "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 13, "message": "Should I buy BAC?",                      "expect_intent": "general",    "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 14, "message": "Predict the outlook and trend for ORCL", "expect_intent": "prediction", "expect_quote": true,  "expect_indicators": true,  "expect_prediction": true},
+    {"id": 15, "message": "Analyze the moving averages of CRM",     "expect_intent": "analysis",   "expect_quote": true,  "expect_indicators": true,  "expect_prediction": false},
+    {"id": 16, "message": "Quote for DIS please",                   "expect_intent": "price",      "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 17, "message": "What's UBER worth?",                     "expect_intent": "price",      "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 18, "message": "Headlines for PYPL",                     "expect_intent": "news",       "expect_quote": true,  "expect_indicators": false, "expect_prediction": false},
+    {"id": 19, "message": "What do you think of the market?",       "expect_intent": "general",    "expect_quote": false, "expect_indicators": false, "expect_prediction": false, "no_symbol": true},
+    {"id": 20, "message": "Forecast SHOP and explain the technicals","expect_intent": "prediction","expect_quote": true,  "expect_indicators": true,  "expect_prediction": true}
+  ]
+}
